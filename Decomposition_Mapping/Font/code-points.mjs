@@ -1,3 +1,4 @@
-import { gunzipSync } from 'node:zlib';
+import { brotliDecompressSync } from 'node:zlib';
+import decodeMapping from '../../decode-mapping.mjs';
 
-export default new Map(JSON.parse(gunzipSync(Buffer.from('H4sIAAAAAAAAE02PyQ0EMQgEE+IBNuaIpeX801jhwTvzq5JoGoDQxQTzvak4CMKzJQk+Hjb+sHx4VEBbJmHkalGC9yZbHzaCW7NXOlqqrtknIbhZCSHNixBd7fZhfzmUkJ2NeDkHwbo45/tzrjqiC9IIls1O8Buu457AYiaInIDpqApZbFeTIBrRmjWreYdTjo6r42henWcVX9Wj/2zdueSftaN61Qk6994/0nEPFtMBAAA=', 'base64'))));
+export default decodeMapping(brotliDecompressSync(Buffer.from('H8IAIBSh0gfnxXqwjroTHP96+Led9j61m3RD6mL9YFMLMa4WlQ4UKBrfiGMQkdqDiBAIIqoYYhK1/tlVRI0cqonBDb8DRG30NlrOVqyFA5uGe8BWr0e2uQlk51tC+T37cQz51pR9jSU=', 'base64')).toString());
